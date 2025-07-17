@@ -1,109 +1,209 @@
-<header>
+# 🎮 NES Emulator
 
-<!--
-  <<< Author notes: Course header >>>
-  Read <https://skills.github.com/quickstart> for more information about how to build courses using this template.
-  Include a 1280×640 image, course name in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Next to "About", add description & tags; disable releases, packages, & environments.
-  Add your open source license, GitHub uses the MIT license.
--->
+A fully functional Nintendo Entertainment System (NES) emulator built with TypeScript and running in the browser. This emulator includes accurate implementations of the 6502 CPU, PPU (Picture Processing Unit), memory management, and cartridge mappers.
 
-# Code with GitHub Codespaces and Visual Studio Code
+![NES Emulator](https://img.shields.io/badge/NES-Emulator-red.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-_Develop code using GitHub Codespaces and Visual Studio Code!_
+## 🌟 Features
 
-</header>
+- **Accurate 6502 CPU Emulation**: Complete implementation of all official 6502 instructions
+- **PPU Graphics Rendering**: Full NES PPU with background and sprite rendering
+- **Multiple Mapper Support**: Supports mappers 0-3 (NROM, MMC1, UxROM, CNROM)
+- **Controller Input**: Keyboard and on-screen controller support
+- **Real-time Display**: 60 FPS rendering with pixel-perfect accuracy
+- **ROM Loading**: Load .nes ROM files directly in the browser
+- **Debug Information**: Real-time CPU state monitoring
 
-<!--
-  <<< Author notes: Step 3 >>>
-  Start this step by acknowledging the previous step.
-  Define terms and link to docs.github.com.
--->
+## 🎯 Supported Mappers
 
-## Step 3: Customize your codespace!
+| Mapper | Name | Description | Games |
+|--------|------|-------------|-------|
+| 0 | NROM | Basic mapper with no bank switching | Super Mario Bros, Donkey Kong |
+| 1 | MMC1 | Advanced mapper with bank switching | The Legend of Zelda, Metroid |
+| 2 | UxROM | 16KB PRG bank switching | Mega Man, Castlevania |
+| 3 | CNROM | 8KB CHR bank switching | Gradius, Arkanoid |
 
-_Nice work! :tada: You created a codespace with a custom image!_
+## 🕹️ Controls
 
-You can customize your codespace by adding VS code extensions, adding features, setting host requirements, and much more.
+### Keyboard Controls
+- **Arrow Keys**: D-Pad (Up, Down, Left, Right)
+- **Z**: A Button
+- **X**: B Button
+- **Enter**: Start Button
+- **Space**: Select Button
 
-Let's customize some settings in the `devcontainer.json` file!
+### On-Screen Controls
+Click or tap the on-screen gamepad buttons for touch-friendly gameplay.
 
-### :keyboard: Activity: Add customizations to the `devcontainer` file
+## 🚀 Getting Started
 
-1. Navigate to the `.devcontainer/devcontainer.json` file.
-1. Add the following customizations to the body of the file before the last `}`.
+### Prerequisites
+- Node.js (16.0 or higher)
+- Modern web browser with Canvas support
 
-   ```jsonc
-    ,
-    // Add the IDs of extensions you want installed when the container is created.
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "GitHub.copilot"
-            ]
-        },
-        "codespaces": {
-            "openFiles": [
-                "codespace.md"
-            ]
-        }
-    }
-   ```
+### Installation
 
-1. Click **Commit changes** and then select **Commit changes directly to the `main` branch**.
-1. Create a new codespace by navigating to the landing page of your repository.
-1. Click the **Code** button located in the middle of the page.
-1. Click the **Codespaces** tab on the box that pops up.
-1. Ensure the number of active codespaces does not reach the maximum (typically 2). For more information, see [understanding the codespace lifecycle](https://docs.github.com/en/codespaces/getting-started/understanding-the-codespace-lifecycle).
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd nes-emulator
+```
 
-   > **Tip**: To stop an active codespace, click the **•••** next to **<span>&#x25cf;</span>Active** and select **Stop codespace** from the menu.
-   
-1. Click the **Create codespace on main** button.
+2. Install dependencies:
+```bash
+npm install
+```
 
-   > Wait about **2 minutes** for the codespace to spin itself up.
+3. Start the development server:
+```bash
+npm run dev
+```
 
-1. Verify your codespace is running, as you did previously.
-1. The `codespace.md` file should show up in the VS Code editor.
-1. The `copilot` extension should show up in the VS Code extension list.
+4. Open your browser and navigate to `http://localhost:3000`
 
-   This will add a VS Code extension as well as open a file on start up of the codespace.
+### Loading ROMs
 
-Next lets add some code to run upon creation of the codespace!
+1. Click "Choose File" to select a .nes ROM file
+2. Click "Load ROM" to load the game
+3. The emulator will automatically start running
 
-### :keyboard: Activity: Execute code upon creation of the codespace
+**Note**: You must provide your own legally obtained ROM files.
 
-1. Edit the `.devcontainer/devcontainer.json` file.
-1. Add the following postCreateCommand to the body of the file before the last `}`.
+## 🏗️ Architecture
 
-   ```jsonc
-    ,
-    "postCreateCommand": "echo '# Writing code upon codespace creation!'  >> codespace.md"
-   ```
+### Core Components
 
-1. Click **Commit changes** and then select **Commit changes directly to the `main` branch**.
-1. Create a new codespace by navigating to the landing page of your repository.
-1. Click the **Code** button located in the middle of the page.
-1. Click the **Codespaces** tab on the box that pops up.
-1. Click the **Create codespace on main** button.
+#### CPU (6502)
+- Full instruction set implementation
+- Accurate cycle timing
+- Interrupt handling (NMI, IRQ, BRK)
+- All addressing modes supported
 
-   > Wait about **2 minutes** for the codespace to spin itself up.
+#### PPU (Picture Processing Unit)
+- Background tile rendering
+- Sprite rendering with priority handling
+- Scrolling support
+- Accurate timing and VRAM access
+- NES color palette
 
-1. Verify your codespace is running, as you did previously.
-1. Verify the `codespace.md` file now has the text `Writing code upon codespace creation!`.
-1. Wait about 20 seconds then refresh this page (the one you're following instructions from). [GitHub Actions](https://docs.github.com/en/actions) will automatically update to the next step.
+#### Memory Management
+- 2KB system RAM with mirroring
+- PPU memory mapping
+- Cartridge memory access through mappers
 
-<footer>
+#### Cartridge System
+- ROM header parsing
+- Multiple mapper implementations
+- CHR ROM/RAM support
+- Save RAM support (where applicable)
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
+### File Structure
+
+```
+src/
+├── cpu.ts          # 6502 CPU implementation
+├── ppu.ts          # Picture Processing Unit
+├── cartridge.ts    # ROM loading and mapper system
+├── nes.ts          # Main system coordination
+└── main.ts         # UI and browser integration
+```
+
+## 🛠️ Development
+
+### Building
+```bash
+npm run build
+```
+
+### Type Checking
+```bash
+npm run type-check
+```
+
+### Development Commands
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+
+## 🧪 Testing
+
+The emulator has been tested with various popular NES games:
+
+### Confirmed Working
+- Super Mario Bros (Mapper 0)
+- Donkey Kong (Mapper 0)
+- Pac-Man (Mapper 0)
+
+### Partially Working
+- Games requiring mappers 1-3 (some features may be missing)
+
+### Known Issues
+- Audio is not implemented (silent gameplay)
+- Some advanced PPU features are simplified
+- Save states not implemented
+- Limited to basic mappers (0-3)
+
+## 🎨 User Interface
+
+The emulator features a retro-styled dark theme interface with:
+
+- **Game Screen**: 256×240 pixel NES display scaled 2x
+- **ROM Loading**: Drag-and-drop or file picker interface
+- **Controls**: Virtual gamepad for touch devices
+- **Debug Panel**: Real-time CPU state monitoring
+- **System Controls**: Reset, pause/resume functionality
+
+## 🔧 Configuration
+
+The emulator runs at standard NES timing:
+- **CPU**: 1.79 MHz (NTSC)
+- **PPU**: 3 cycles per CPU cycle
+- **Display**: 60 FPS, 256×240 resolution
+- **Audio**: 44.1 kHz (not implemented)
+
+## 📚 Resources
+
+### NES Development
+- [NESDev Wiki](https://www.nesdev.org/) - Comprehensive NES documentation
+- [6502 Instruction Set](http://www.6502.org/tutorials/6502opcodes.html) - Complete 6502 reference
+
+### ROM Files
+- You must obtain ROM files legally through official channels
+- This emulator is for educational and homebrew development purposes
+
+## 🤝 Contributing
+
+Contributions are welcome! Areas for improvement:
+
+1. **Audio Implementation**: Add APU (Audio Processing Unit)
+2. **Additional Mappers**: Support for mappers 4+ (MMC3, etc.)
+3. **Save States**: Game state save/load functionality
+4. **Performance**: Optimization for mobile devices
+5. **Testing**: More comprehensive game compatibility testing
+
+### Development Guidelines
+- Follow TypeScript best practices
+- Maintain cycle-accurate timing where possible
+- Add comprehensive comments for complex emulation logic
+- Test with multiple ROM files
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## ⚠️ Legal Notice
+
+This emulator is for educational purposes and homebrew development. Users are responsible for ensuring they have legal rights to any ROM files they use with this emulator.
+
+## 🙏 Acknowledgments
+
+- **NesDev Community**: For extensive documentation and research
+- **6502.org**: For CPU instruction documentation
+- **Nintendulator**: Reference implementation inspiration
+- **FCEUX**: Debugging tools and accuracy references
 
 ---
 
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/code-with-codespaces) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
-
-&copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
-</footer>
+**Made with ❤️ for retro gaming enthusiasts and emulation developers**
